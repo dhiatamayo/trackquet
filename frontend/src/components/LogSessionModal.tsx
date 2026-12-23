@@ -177,7 +177,6 @@ export default function LogSessionModal({ racquetName, stringRecords, onClose, o
                 onChange={(e) => setMinutes(e.target.value)}
                 min="0"
                 max="59"
-                step="5"
               />
               <span className="text-caption text-ink-500">min</span>
             </div>
