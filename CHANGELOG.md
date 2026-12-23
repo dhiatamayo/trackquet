@@ -5,11 +5,40 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [0.3.2] — 2026-07-23
+## [0.5.2] — 2026-12-23
 
 ### Fixed
 
-- **Doubles player names on mobile** — team names in the draw schedule (e.g. "Mayo & Galih") were truncated with an ellipsis on small screens; each player now renders on its own line so full names stay visible
+- **Log Session duration** — the minutes field now accepts any value from 0 to 59; the browser previously rejected values that were not multiples of 5
+
+---
+
+## [0.5.1] — 2026-10-31
+
+### Fixed
+
+- **Racquet card alignment** — usage, status and actions stay bottom-aligned across cards regardless of how many specs are filled; cards with no string or tension set show an empty-state chip
+- **Modal overlay** — all modals share one dimmed, blurred overlay that covers the full viewport including the navbar, and background scrolling is locked while a modal is open
+- **Restring modal spacing** — action buttons moved out of the threshold field group
+- **Dashboard "Most Used" stat** — long racquet names wrap to two lines with a tooltip instead of being clipped
+- **Dashboard stat alignment** — stat cards use a uniform value area so labels stay aligned
+
+---
+
+## [0.5.0] — 2026-10-31
+
+### Changed
+
+- **Clean sporty redesign** — every page and modal now follows one design system (court green palette, shared type scale, buttons, cards, inputs and chips)
+- **Icons** — emoji icons replaced with `lucide-react`
+- **Story export** — Monthly Report and Leaderboard share one story frame and `html-to-image` engine, with Light and Dark themes replacing the previous four Monthly Report themes
+- **Leaderboard share text** — emoji and rank badges replaced with plain numbered ranks
+
+### Fixed
+
+- **Round count for odd player counts** — Americano now uses a ghost-player round-robin, so 5 players reliably get 5 rounds
+- **Adding a player to a doubles session** — new matchups are now generated; previously none were created
+- **Frontend build** — removed unused variables that caused TS6133 errors on deployment
 
 ---
 
@@ -36,6 +65,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 - **Court-aware scheduling** — properly handles odd player counts in doubles Americano
 - **Story image proportions** — GP column and row spacing balanced for all player counts
+
+---
+
+## [0.3.2] — 2026-07-23
+
+### Fixed
+
+- **Doubles player names on mobile** — team names in the draw schedule (e.g. "Mayo & Galih") were truncated with an ellipsis on small screens; each player now renders on its own line so full names stay visible
 
 ---
 
@@ -123,6 +160,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - **Custom font: Plus Jakarta Sans** — replaced the default Tailwind system font stack with [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) (variable, weights 200–800) loaded from Google Fonts. Applied globally via Tailwind's `fontFamily.sans` override.
 - **Monthly Report story cards** — all four themes (Aurora, Neon, Clay, Frost) now render in Plus Jakarta Sans instead of the previous Inter/Georgia fallbacks. The Clay theme no longer uses a serif font.
 - **PNG export font embedding** — changed `html-to-image` config from `skipFonts: true` to `skipFonts: false` so the custom font is inlined into exported story card PNGs.
+
+---
+
+## [0.2.3] — 2026-06-19
+
+### Fixed
+
+- **Match type not saved when logging a session** — the Singles/Doubles choice is now sent to the API and shown in the session list
+- **Match type default** — match sessions without a match type default to singles, and updating a session without one keeps the existing value
 
 ---
 
